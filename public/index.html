@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revolut Pay POC</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Revolut Pay Integration POC</h1>
+            <p class="subtitle">Test Revolut Pay payment flow</p>
+        </header>
+
+        <div class="card">
+            <h2>Payment Details</h2>
+            
+            <!-- Amount Input -->
+            <div class="form-group">
+                <label for="amount">Amount:</label>
+                <input 
+                    type="number" 
+                    id="amount" 
+                    placeholder="e.g., 1000 for $10.00" 
+                    value="10"
+                    min="1"
+                >
+                <small>Enter amount in smallest currency unit (e.g., cents for USD/GBP)</small>
+            </div>
+
+            <!-- Currency Display -->
+            <div class="form-group">
+                <label>Currency:</label>
+                <div class="currency-display">
+                    <span id="currency-value">GBP</span>
+                    <small>(Fixed for this POC)</small>
+                </div>
+            </div>
+
+            <!-- Revolut Pay Button Container -->
+            <div class="payment-section">
+                <h3>Pay with Revolut</h3>
+                <div id="revolut-pay"></div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Processing payment...</p>
+            </div>
+
+            <!-- Status Messages -->
+            <div id="status-container" class="status-container hidden">
+                <div id="status-message" class="status-message"></div>
+                <div id="order-info" class="order-info"></div>
+            </div>
+        </div>
+
+        <!-- Order Status Checker -->
+        <div class="card">
+            <h2>Check Order Status</h2>
+            <div class="form-group">
+                <label for="order-id-input">Order ID:</label>
+                <input 
+                    type="text" 
+                    id="order-id-input" 
+                    placeholder="Enter order ID to check status"
+                >
+                <button id="check-status-btn" class="btn btn-secondary">Check Status</button>
+            </div>
+            <div id="status-result" class="status-result hidden"></div>
+        </div>
+
+        <footer>
+            <p>💡 <strong>Note:</strong> This is a sandbox environment. Use test credentials for payments.</p>
+        </footer>
+    </div>
+
+    <!-- Revolut Checkout SDK -->
+    <!-- <script src="https://sandbox-merchant.revolut.com/embed.js"></script> -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
